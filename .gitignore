@@ -1,0 +1,25 @@
+# 编译产物与依赖缓存（作业要求提交前删除）
+node_modules/
+target/
+dist/
+build/
+.idea/
+.vscode/
+.npm-cache/
+*.log
+.DS_Store
+
+# 便携工具与本地依赖仓（体积大，不入库）
+.tools/
+
+# 高清原稿与预览拼图（非运行必需，不入库）
+design-source/
+assets_generated_preview.png
+
+# WorkBuddy 应用卡标记文件
+.wbapp_*.genie
+.genie
+
+# 环境相关
+*.iml
+Thumbs.db
