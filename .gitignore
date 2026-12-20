@@ -23,3 +23,8 @@ assets_generated_preview.png
 # 环境相关
 *.iml
 Thumbs.db
+
+# Office/WPS 打开文档时生成的临时锁文件
+~$*.docx
+~$*.doc
+~$*.xlsx
