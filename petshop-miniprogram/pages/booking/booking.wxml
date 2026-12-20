@@ -1,0 +1,46 @@
+<view class="page-root">
+  <pet-nav title="预约服务" variant="strong" showBack />
+
+  <view class="state-wrap" wx:if="{{state === 'loading'}}">
+    <view class="spinner"></view><text class="state-text">正在读取服务…</text>
+  </view>
+  <view class="state-wrap" wx:elif="{{state === 'error'}}">
+    <view class="state-icon">!</view><text class="state-text">{{error}}</text>
+    <button class="ghost-btn retry" bindtap="load">重新加载</button>
+  </view>
+  <block wx:else>
+    <view class="hero">
+      <image class="service-image" src="{{service.image}}" mode="aspectFill" />
+      <view class="hero-info">
+        <text class="service-name">{{service.name}}</text>
+        <text class="service-sub">{{service.subtitle}}</text>
+        <text class="price service-price">¥{{service.price}}</text>
+      </view>
+    </view>
+
+    <view class="body">
+      <view class="card">
+        <view class="field">
+          <text class="label">选择宠物档案</text>
+          <picker mode="selector" range="{{petNames}}" value="{{petIndex}}" bindchange="onPetChange">
+            <view class="picker">{{petNames[petIndex]}}</view>
+          </picker>
+        </view>
+        <view class="field">
+          <text class="label">到店时间</text>
+          <input class="input" data-field="appointmentTime" bindinput="onInput" placeholder="例如：2026-12-20 10:00" value="{{form.appointmentTime}}" />
+        </view>
+        <view class="field">
+          <text class="label">联系人</text>
+          <input class="input" data-field="receiver" bindinput="onInput" placeholder="请输入姓名" value="{{form.receiver}}" />
+        </view>
+        <view class="field">
+          <text class="label">手机号</text>
+          <input class="input" type="number" data-field="phone" bindinput="onInput" placeholder="请输入手机号" value="{{form.phone}}" />
+        </view>
+        <text class="error" wx:if="{{formError}}">{{formError}}</text>
+        <button class="primary-btn submit" loading="{{submitting}}" bindtap="submit">提交预约</button>
+      </view>
+    </view>
+  </block>
+</view>

@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "购物车",
+  "usingComponents": {
+    "pet-nav": "/components/pet-nav/pet-nav"
+  }
+}

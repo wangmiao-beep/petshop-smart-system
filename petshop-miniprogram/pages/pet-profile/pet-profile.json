@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "宠物档案",
+  "usingComponents": {
+    "pet-nav": "/components/pet-nav/pet-nav"
+  }
+}

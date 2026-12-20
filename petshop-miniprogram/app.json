@@ -1,0 +1,42 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/services/services",
+    "pages/beauty/beauty",
+    "pages/pets/pets",
+    "pages/products/products",
+    "pages/product-detail/product-detail",
+    "pages/pet-profile/pet-profile",
+    "pages/pet-form/pet-form",
+    "pages/cart/cart",
+    "pages/orders/orders",
+    "pages/mine/mine",
+    "pages/ai/ai",
+    "pages/booking/booking",
+    "pages/result/result"
+  ],
+  "window": {
+    "navigationStyle": "custom",
+    "navigationBarTitleText": "宠物生活馆",
+    "navigationBarBackgroundColor": "#ff90b3",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#fff7f9",
+    "backgroundTextStyle": "light"
+  },
+  "tabBar": {
+    "color": "#b0b0b6",
+    "selectedColor": "#f46a97",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      { "pagePath": "pages/index/index", "text": "首页", "iconPath": "assets/tabbar/home.png", "selectedIconPath": "assets/tabbar/home_on.png" },
+      { "pagePath": "pages/products/products", "text": "分类", "iconPath": "assets/tabbar/grid.png", "selectedIconPath": "assets/tabbar/grid_on.png" },
+      { "pagePath": "pages/pet-form/pet-form", "text": "添加", "iconPath": "assets/tabbar/plus.png", "selectedIconPath": "assets/tabbar/plus_on.png" },
+      { "pagePath": "pages/cart/cart", "text": "购物车", "iconPath": "assets/tabbar/cart.png", "selectedIconPath": "assets/tabbar/cart_on.png" },
+      { "pagePath": "pages/mine/mine", "text": "我的", "iconPath": "assets/tabbar/mine.png", "selectedIconPath": "assets/tabbar/mine_on.png" }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

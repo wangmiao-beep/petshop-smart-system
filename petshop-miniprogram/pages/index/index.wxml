@@ -1,0 +1,78 @@
+<view class="page-root">
+  <pet-nav title="宠物生活馆" variant="light" />
+
+  <view class="hero">
+    <view class="hero-copy">
+      <text class="hero-title">宠物生活馆</text>
+      <text class="hero-sub">洗护 · 美容 · 用品 · 智能顾问</text>
+    </view>
+    <image class="hero-cat" src="/assets/cat_sticker_light.png" mode="aspectFit" />
+  </view>
+
+  <view class="hero-body">
+    <view class="search-box">
+      <view class="search-circle"></view>
+      <input class="search-input" placeholder="搜索洗护服务或宠物用品" confirm-type="search" bindconfirm="onSearch" />
+    </view>
+
+    <view class="quick-row">
+      <view class="quick" wx:for="{{quickEntries}}" wx:key="label" data-path="{{item.path}}" bindtap="goQuick">
+        <view class="quick-icon"><image src="{{item.icon}}" mode="aspectFit" /></view>
+        <text class="quick-label">{{item.label}}</text>
+      </view>
+    </view>
+
+    <view class="notice" wx:if="{{notice}}">
+      <text class="notice-dot"></text>
+      <text>{{notice}}</text>
+    </view>
+
+    <view class="section-head">
+      <view>
+        <text class="section-title">为你推荐</text>
+        <text class="section-sub">根据宠物档案和选购记录计算</text>
+      </view>
+      <text class="more" bindtap="goAi">智能顾问 ›</text>
+    </view>
+
+    <view class="state-wrap" wx:if="{{state === 'loading'}}">
+      <view class="spinner"></view>
+      <text class="state-text">正在读取推荐…</text>
+    </view>
+    <view class="state-wrap" wx:elif="{{state === 'error'}}">
+      <view class="state-icon">!</view>
+      <text class="state-text">{{error}}</text>
+      <button class="ghost-btn retry" bindtap="load">重新加载</button>
+    </view>
+    <view wx:else>
+      <view class="empty" wx:if="{{recommendations.length === 0}}">
+        <text class="state-text">暂无推荐，先添加宠物档案后可获得个性化推荐</text>
+      </view>
+      <view class="rec-grid" wx:else>
+        <view class="rec-card" wx:for="{{recommendations}}" wx:key="id" data-type="{{item.type}}" data-id="{{item.id}}" bindtap="goRec">
+          <image class="rec-image" src="{{item.image}}" mode="aspectFill" />
+          <view class="rec-info">
+            <text class="rec-name">{{item.name}}</text>
+            <text class="rec-reason">{{item.reason}}</text>
+            <text class="price rec-price">¥{{item.price}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="section-head second">
+      <view>
+        <text class="section-title">热销用品</text>
+        <text class="section-sub">来自门店真实销量</text>
+      </view>
+      <text class="more" bindtap="goAllProducts">全部用品 ›</text>
+    </view>
+    <view class="prod-grid" wx:if="{{products.length > 0}}">
+      <view class="prod-card" wx:for="{{products}}" wx:key="id" data-id="{{item.id}}" bindtap="goProduct">
+        <image class="prod-image" src="{{item.image}}" mode="aspectFill" />
+        <text class="prod-name">{{item.name}}</text>
+        <text class="price prod-price">¥{{item.price}}</text>
+      </view>
+    </view>
+  </view>
+</view>

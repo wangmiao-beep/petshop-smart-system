@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "宠物洗护",
+  "usingComponents": {
+    "pet-nav": "/components/pet-nav/pet-nav"
+  }
+}

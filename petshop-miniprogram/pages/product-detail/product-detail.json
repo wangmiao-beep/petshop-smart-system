@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "商品详情",
+  "usingComponents": {
+    "pet-nav": "/components/pet-nav/pet-nav"
+  }
+}

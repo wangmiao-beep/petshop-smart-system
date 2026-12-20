@@ -1,0 +1,14 @@
+.hero { display: flex; padding: 24rpx; background: linear-gradient(180deg, #ffd7e3 0%, #fff4f7 100%); }
+.service-image { width: 200rpx; height: 200rpx; border-radius: 24rpx; background: #fff0f4; }
+.hero-info { flex: 1; margin-left: 22rpx; display: flex; flex-direction: column; justify-content: center; }
+.service-name { font-size: 32rpx; font-weight: 700; color: #4a333c; }
+.service-sub { margin-top: 10rpx; font-size: 22rpx; color: #9c7c88; }
+.service-price { margin-top: 14rpx; font-size: 32rpx; }
+.body { padding: 24rpx; }
+.card { background: #fff; border-radius: 28rpx; padding: 28rpx; box-shadow: 0 8rpx 24rpx rgba(244,106,151,0.07); }
+.field { margin-bottom: 24rpx; }
+.label { display: block; font-size: 23rpx; color: #7b5a66; margin-bottom: 10rpx; }
+.input, .picker { width: 100%; height: 76rpx; padding: 16rpx 20rpx; background: #fff7f9; border-radius: 16rpx; font-size: 24rpx; }
+.error { display: block; margin-top: 10rpx; font-size: 21rpx; color: #e05b7e; }
+.submit { width: 100%; height: 88rpx; line-height: 88rpx; margin-top: 8rpx; }
+.retry { margin-top: 24rpx; padding: 12rpx 36rpx; }

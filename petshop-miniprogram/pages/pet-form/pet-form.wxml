@@ -1,0 +1,44 @@
+<view class="page-root">
+  <pet-nav title="添加宠物" variant="strong" showBack />
+
+  <view class="body">
+    <view class="card">
+      <view class="field">
+        <text class="label">宠物昵称</text>
+        <input class="input" data-field="name" bindinput="onInput" placeholder="例如：奶糖" value="{{form.name}}" />
+        <text class="error" wx:if="{{errors.name}}">{{errors.name}}</text>
+      </view>
+      <view class="field">
+        <text class="label">品种</text>
+        <input class="input" data-field="breed" bindinput="onInput" placeholder="例如：英国短毛猫" value="{{form.breed}}" />
+        <text class="error" wx:if="{{errors.breed}}">{{errors.breed}}</text>
+      </view>
+      <view class="field">
+        <text class="label">宠物类型</text>
+        <picker mode="selector" range="{{typeLabels}}" value="{{typeIndex}}" bindchange="onTypeChange">
+          <view class="picker">{{typeLabels[typeIndex]}}</view>
+        </picker>
+      </view>
+      <view class="field">
+        <text class="label">月龄</text>
+        <input class="input" type="number" data-field="ageMonths" bindinput="onInput" placeholder="例如：18" value="{{form.ageMonths}}" />
+        <text class="error" wx:if="{{errors.ageMonths}}">{{errors.ageMonths}}</text>
+      </view>
+      <view class="field">
+        <text class="label">毛发</text>
+        <picker mode="selector" range="{{coatOptions}}" value="{{coatIndex}}" bindchange="onCoatChange">
+          <view class="picker">{{coatOptions[coatIndex]}}</view>
+        </picker>
+      </view>
+      <view class="field">
+        <text class="label">体重（kg，可选）</text>
+        <input class="input" type="digit" data-field="weightKg" bindinput="onInput" placeholder="例如：4.2" value="{{form.weightKg}}" />
+      </view>
+      <view class="field">
+        <text class="label">备注（可选）</text>
+        <textarea class="textarea" data-field="notes" bindinput="onInput" placeholder="例如：性格温顺，喜欢梳毛" value="{{form.notes}}" />
+      </view>
+      <button class="primary-btn submit" loading="{{submitting}}" bindtap="submit">保存档案</button>
+    </view>
+  </view>
+</view>

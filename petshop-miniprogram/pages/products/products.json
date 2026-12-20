@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "用品分类",
+  "usingComponents": {
+    "pet-nav": "/components/pet-nav/pet-nav"
+  }
+}

@@ -1,0 +1,95 @@
+page {
+    min-height: 100%;
+    background: #fff7f9;
+    color: #3d2b32;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+}
+
+view, text, button, input, textarea {
+    box-sizing: border-box;
+}
+
+.page-root {
+    min-height: 100vh;
+    padding-bottom: 140rpx;
+}
+
+.pink-card {
+    background: #ffffff;
+    border-radius: 28rpx;
+    box-shadow: 0 8rpx 30rpx rgba(244, 106, 151, 0.08);
+}
+
+.section-title {
+    font-size: 30rpx;
+    font-weight: 600;
+    color: #4a333c;
+}
+
+.section-sub {
+    font-size: 22rpx;
+    color: #b08f9b;
+}
+
+.primary-btn {
+    background: linear-gradient(135deg, #ff9dbb, #f46a97);
+    color: #ffffff;
+    border-radius: 999rpx;
+    font-size: 28rpx;
+    font-weight: 600;
+    border: none;
+}
+
+.primary-btn::after { border: none; }
+
+.ghost-btn {
+    background: #fff0f4;
+    color: #e85c8c;
+    border-radius: 999rpx;
+    font-size: 24rpx;
+    border: 2rpx solid #ffc4d6;
+}
+
+.ghost-btn::after { border: none; }
+
+.price {
+    color: #ee5b88;
+    font-weight: 700;
+}
+
+.state-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 80rpx 40rpx;
+    text-align: center;
+}
+
+.state-icon {
+    width: 96rpx;
+    height: 96rpx;
+    border-radius: 50%;
+    background: #ffe4ed;
+    color: #f46a97;
+    font-size: 40rpx;
+    line-height: 96rpx;
+    text-align: center;
+}
+
+.state-text {
+    margin-top: 20rpx;
+    font-size: 26rpx;
+    color: #a88290;
+}
+
+.spinner {
+    width: 48rpx;
+    height: 48rpx;
+    border: 6rpx solid #ffd7e3;
+    border-top-color: #f46a97;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }

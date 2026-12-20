@@ -1,0 +1,48 @@
+.nav {
+    width: 100%;
+}
+
+.nav-light { background: linear-gradient(180deg, #ffe6ee 0%, #fff2f6 100%); }
+.nav-strong { background: linear-gradient(180deg, #ff96b6 0%, #ffa9c3 100%); }
+.nav-white { background: #fff8fa; }
+
+.nav-bar {
+    height: 88rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.nav-title {
+    font-size: 28rpx;
+    font-weight: 600;
+    color: #7b5865;
+    letter-spacing: 2rpx;
+}
+
+.nav-strong .nav-title { color: #fff6f8; }
+
+.back {
+    position: absolute;
+    left: 28rpx;
+    top: 0;
+    width: 88rpx;
+    height: 88rpx;
+    line-height: 76rpx;
+    font-size: 56rpx;
+    color: #865f6d;
+}
+
+.nav-strong .back { color: #ffffff; }
+
+.dots {
+    position: absolute;
+    right: 32rpx;
+    top: 0;
+    height: 88rpx;
+    line-height: 80rpx;
+    font-size: 40rpx;
+    color: #865f6d;
+    letter-spacing: 4rpx;
+}

@@ -1,0 +1,24 @@
+.hero { background: linear-gradient(180deg, #ffd7e3 0%, #fff4f7 100%); padding: 20rpx 0 40rpx; }
+.main-image { width: 100%; height: 520rpx; }
+.body { margin-top: -20rpx; padding: 0 24rpx 180rpx; }
+.card { background: #fff; border-radius: 28rpx; padding: 28rpx; margin-bottom: 22rpx; box-shadow: 0 8rpx 24rpx rgba(244,106,151,0.07); }
+.title-line { display: flex; justify-content: space-between; align-items: baseline; }
+.product-name { font-size: 32rpx; font-weight: 700; color: #4a333c; }
+.big-price { font-size: 38rpx; }
+.product-sub { display: block; margin-top: 12rpx; font-size: 23rpx; color: #9c7c88; line-height: 1.6; }
+.tags { display: flex; flex-wrap: wrap; margin-top: 20rpx; }
+.tag { background: #fff0f5; color: #d76792; font-size: 21rpx; padding: 8rpx 20rpx; border-radius: 999rpx; margin: 0 12rpx 12rpx 0; }
+.stock-line { display: flex; justify-content: space-between; margin-top: 16rpx; font-size: 21rpx; color: #b0949e; }
+.reason-text { display: block; margin: 16rpx 0 12rpx; font-size: 25rpx; color: #a2607b; line-height: 1.7; }
+.review { display: flex; padding: 20rpx 0; border-top: 2rpx solid #fff0f4; }
+.avatar { width: 60rpx; height: 60rpx; border-radius: 50%; background: #ffeaf0; }
+.review-body { flex: 1; margin-left: 16rpx; }
+.review-name { font-size: 23rpx; color: #5a414a; }
+.review-text { display: block; margin-top: 8rpx; font-size: 22rpx; color: #8b6c78; line-height: 1.6; }
+.bottom-bar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+    display: flex; gap: 20rpx; padding: 18rpx 24rpx 28rpx;
+    background: #fff; box-shadow: 0 -6rpx 20rpx rgba(244,106,151,0.08);
+}
+.cart-btn, .buy-btn { flex: 1; height: 82rpx; line-height: 82rpx; }
+.retry { margin-top: 24rpx; padding: 12rpx 36rpx; }

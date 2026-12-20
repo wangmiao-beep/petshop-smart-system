@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "预约服务",
+  "usingComponents": {
+    "pet-nav": "/components/pet-nav/pet-nav"
+  }
+}

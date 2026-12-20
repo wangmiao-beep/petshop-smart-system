@@ -1,0 +1,10 @@
+<view class="page-root">
+  <pet-nav title="提交结果" variant="light" showBack />
+  <view class="content">
+    <image class="result-img" src="/assets/dog_mascot.png" mode="aspectFit" />
+    <text class="result-title">{{title}}</text>
+    <text class="result-detail">{{detail}}</text>
+    <button class="primary-btn home" bindtap="goHome">返回首页</button>
+    <button class="ghost-btn orders" bindtap="goOrders">查看订单与预约</button>
+  </view>
+</view>

@@ -1,0 +1,39 @@
+<view class="page-root">
+  <pet-nav title="我的" variant="strong" />
+
+  <view class="hero">
+    <image class="avatar" src="/assets/dog_mascot.png" mode="aspectFit" />
+    <view class="user-info">
+      <text class="nickname">{{nickname}}</text>
+      <text class="sub">已建立 {{petCount}} 份宠物档案 · {{orderCount}} 笔订单</text>
+    </view>
+  </view>
+
+  <view class="body">
+    <view class="menu">
+      <view class="menu-item" data-path="/pages/pets/pets" bindtap="go">
+        <image src="/assets/pet_icon_3.png" mode="aspectFit" />
+        <text>宠物档案</text><text class="arrow">›</text>
+      </view>
+      <view class="menu-item" data-path="/pages/orders/orders" bindtap="go">
+        <image src="/assets/bone.png" mode="aspectFit" />
+        <text>我的订单与预约</text><text class="arrow">›</text>
+      </view>
+      <view class="menu-item" data-path="/pages/ai/ai" bindtap="go">
+        <image src="/assets/pet_icon_8.png" mode="aspectFit" />
+        <text>智能养宠顾问</text><text class="arrow">›</text>
+      </view>
+      <view class="menu-item" data-path="/pages/services/services" bindtap="go">
+        <image src="/assets/pet_icon_1.png" mode="aspectFit" />
+        <text>洗护服务</text><text class="arrow">›</text>
+      </view>
+    </view>
+
+    <view class="card config">
+      <text class="section-title">后端服务地址</text>
+      <text class="config-value">{{apiBase}}</text>
+      <text class="section-sub">{{demoActive ? '当前为演示数据模式（后端不可达时自动启用）' : '真机调试时请在 app.js 中改为电脑局域网 IP'}}</text>
+      <view class="reconnect" bindtap="reconnect">重连后端服务</view>
+    </view>
+  </view>
+</view>

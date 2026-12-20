@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "智能顾问",
+  "usingComponents": {
+    "pet-nav": "/components/pet-nav/pet-nav"
+  }
+}

@@ -1,0 +1,16 @@
+.hero { display: flex; align-items: center; padding: 30rpx 32rpx 60rpx; background: linear-gradient(180deg, #ff96b6 0%, #ffd0de 100%); }
+.avatar { width: 140rpx; height: 140rpx; border-radius: 50%; background: #fff0f4; }
+.user-info { margin-left: 24rpx; display: flex; flex-direction: column; }
+.nickname { font-size: 36rpx; font-weight: 700; color: #fff; }
+.sub { margin-top: 12rpx; font-size: 22rpx; color: #fff2f6; }
+.body { margin-top: -28rpx; padding: 0 24rpx 60rpx; }
+.menu { background: #fff; border-radius: 28rpx; padding: 10rpx 24rpx; box-shadow: 0 8rpx 24rpx rgba(244,106,151,0.07); }
+.menu-item { display: flex; align-items: center; padding: 22rpx 0; border-bottom: 2rpx solid #fff2f6; font-size: 25rpx; color: #5a414a; }
+.menu-item:last-child { border-bottom: none; }
+.menu-item image { width: 56rpx; height: 56rpx; margin-right: 20rpx; background: #fff2f6; border-radius: 14rpx; }
+.arrow { margin-left: auto; font-size: 36rpx; color: #e7a9c0; }
+.card { background: #fff; border-radius: 28rpx; padding: 26rpx; margin-top: 24rpx; box-shadow: 0 8rpx 24rpx rgba(244,106,151,0.07); }
+.config-value { display: block; margin: 14rpx 0 8rpx; font-size: 23rpx; color: #d95688; word-break: break-all; }
+.section-title { font-size: 26rpx; font-weight: 700; color: #5a414a; }
+.section-sub { font-size: 21rpx; color: #b08a97; }
+.reconnect { margin-top: 18rpx; padding: 16rpx 0; text-align: center; border: 2rpx solid #f4a6c2; border-radius: 999rpx; color: #e0568a; font-size: 24rpx; font-weight: 600; }

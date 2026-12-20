@@ -1,0 +1,35 @@
+<view class="page-root">
+  <pet-nav title="我的订单" variant="light" showBack />
+
+  <view class="body">
+    <view class="state-wrap" wx:if="{{state === 'loading'}}">
+      <view class="spinner"></view><text class="state-text">正在读取订单…</text>
+    </view>
+    <view class="state-wrap" wx:elif="{{state === 'error'}}">
+      <view class="state-icon">!</view><text class="state-text">{{error}}</text>
+      <button class="ghost-btn retry" bindtap="load">重新加载</button>
+    </view>
+    <view class="state-wrap" wx:elif="{{orders.length === 0 && bookings.length === 0}}">
+      <view class="state-icon">○</view><text class="state-text">还没有订单，先去挑选用品或预约服务吧</text>
+    </view>
+    <block wx:else>
+      <view class="group-title">服务预约</view>
+      <view class="card" wx:for="{{bookings}}" wx:key="id">
+        <view class="card-head"><text class="name">{{item.serviceName}}</text><text class="status">{{item.status}}</text></view>
+        <view class="line"><text>预约时间</text><text>{{item.appointmentTime}}</text></view>
+        <view class="line"><text>联系人</text><text>{{item.receiver}} · {{item.phone}}</text></view>
+        <text class="order-no">{{item.orderNo}}</text>
+      </view>
+      <view class="group-title">用品订单</view>
+      <view class="card" wx:for="{{orders}}" wx:key="id">
+        <view class="card-head"><text class="name">订单 {{item.orderNo}}</text><text class="status">{{item.status}}</text></view>
+        <view class="item" wx:for="{{item.items}}" wx:for-item="it" wx:key="id">
+          <image src="{{it.image}}" mode="aspectFill" />
+          <text class="item-name">{{it.productName}}</text>
+          <text class="price">¥{{it.price}} × {{it.quantity}}</text>
+        </view>
+        <view class="line total"><text>合计</text><text class="price">¥{{item.totalAmount}}</text></view>
+      </view>
+    </block>
+  </view>
+</view>

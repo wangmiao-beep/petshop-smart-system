@@ -1,0 +1,33 @@
+.hero {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 20rpx 36rpx 60rpx;
+    background: linear-gradient(180deg, #ffe6ee 0%, #fff5f8 100%);
+    min-height: 330rpx;
+}
+.hero-copy { display: flex; flex-direction: column; }
+.hero-title { font-size: 48rpx; font-weight: 700; color: #e85688; }
+.pill { margin-top: 20rpx; padding: 10rpx 30rpx; border: 2rpx solid #ee8eac; border-radius: 999rpx; color: #d76792; font-size: 24rpx; align-self: flex-start; }
+.sticker { width: 260rpx; height: 260rpx; }
+
+.body { margin-top: -28rpx; padding: 0 24rpx 60rpx; }
+.search-box { background: #fff; border-radius: 999rpx; padding: 0 28rpx; height: 76rpx; display: flex; align-items: center; box-shadow: 0 6rpx 20rpx rgba(244,106,151,0.08); }
+.search-input { flex: 1; font-size: 24rpx; color: #7d5c68; }
+
+.tabs { display: flex; flex-wrap: wrap; gap: 12rpx; margin: 24rpx 0 16rpx; }
+.tab { padding: 12rpx 26rpx; border-radius: 999rpx; background: #fff; color: #9b7c87; font-size: 23rpx; border: 2rpx solid #ffe0ea; }
+.tab.active { background: #f46a97; color: #fff; border-color: #f46a97; }
+
+.sort-row { display: flex; justify-content: space-between; padding: 12rpx 8rpx 20rpx; }
+.sort { font-size: 22rpx; color: #9b7c87; }
+.sort.active { color: #d95688; font-weight: 700; }
+
+.grid { display: flex; flex-wrap: wrap; justify-content: space-between; }
+.product-card { width: 48%; background: #fff; border-radius: 24rpx; overflow: hidden; margin-bottom: 22rpx; box-shadow: 0 8rpx 24rpx rgba(244,106,151,0.07); }
+.product-image { width: 100%; height: 260rpx; background: #fff0f4; }
+.product-info { padding: 18rpx; display: flex; flex-direction: column; }
+.product-name { font-size: 25rpx; font-weight: 600; color: #4a333c; }
+.product-sub { margin-top: 8rpx; font-size: 20rpx; color: #a98995; height: 60rpx; line-height: 1.5; }
+.product-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 10rpx; }
+.price { font-size: 28rpx; }
+.add { padding: 10rpx 24rpx; background: #ffe5ee; color: #d95688; border-radius: 999rpx; font-size: 21rpx; }
+.retry { margin-top: 24rpx; padding: 12rpx 36rpx; }

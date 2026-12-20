@@ -1,0 +1,52 @@
+<view class="page-root">
+  <pet-nav title="用品分类" variant="light" />
+
+  <view class="hero">
+    <view class="hero-copy">
+      <text class="hero-title">用品分类</text>
+      <view class="pill">即刻入口</view>
+    </view>
+    <image class="sticker" src="/assets/dog_sticker.png" mode="aspectFit" />
+  </view>
+
+  <view class="body">
+    <view class="search-box">
+      <input class="search-input" placeholder="搜索用品名称或护理需求" value="{{keyword}}" confirm-type="search" bindconfirm="onSearch" />
+    </view>
+
+    <view class="tabs">
+      <view class="tab {{activeCategory === 0 ? 'active' : ''}}" data-id="0" bindtap="switchCategory">全部</view>
+      <view class="tab {{activeCategory === item.id ? 'active' : ''}}" wx:for="{{categories}}" wx:key="id" data-id="{{item.id}}" bindtap="switchCategory">{{item.name}}</view>
+    </view>
+
+    <view class="sort-row">
+      <text class="sort {{sort === 'default' ? 'active' : ''}}" data-sort="default" bindtap="switchSort">默认</text>
+      <text class="sort {{sort === 'sales' ? 'active' : ''}}" data-sort="sales" bindtap="switchSort">销量</text>
+      <text class="sort {{sort === 'priceAsc' ? 'active' : ''}}" data-sort="priceAsc" bindtap="switchSort">价格从低到高</text>
+    </view>
+
+    <view class="state-wrap" wx:if="{{state === 'loading'}}">
+      <view class="spinner"></view><text class="state-text">正在读取商品…</text>
+    </view>
+    <view class="state-wrap" wx:elif="{{state === 'error'}}">
+      <view class="state-icon">!</view><text class="state-text">{{error}}</text>
+      <button class="ghost-btn retry" bindtap="load">重新加载</button>
+    </view>
+    <view class="state-wrap" wx:elif="{{products.length === 0}}">
+      <view class="state-icon">○</view><text class="state-text">没有找到符合条件的用品，换个关键词试试</text>
+    </view>
+    <view class="grid" wx:else>
+      <view class="product-card" wx:for="{{products}}" wx:key="id" data-id="{{item.id}}" bindtap="goDetail">
+        <image class="product-image" src="{{item.image}}" mode="aspectFill" />
+        <view class="product-info">
+          <text class="product-name">{{item.name}}</text>
+          <text class="product-sub">{{item.subtitle}}</text>
+          <view class="product-foot">
+            <text class="price">¥{{item.price}}</text>
+            <view class="add" data-id="{{item.id}}" catchtap="addCart">加入</view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>
