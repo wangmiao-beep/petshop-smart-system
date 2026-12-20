@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.petshop.mapper.PetMapper">
+    <resultMap id="PetResult" type="Pet">
+        <id property="id" column="id"/>
+        <result property="ownerId" column="owner_id"/>
+        <result property="name" column="name"/>
+        <result property="breed" column="breed"/>
+        <result property="petType" column="pet_type"/>
+        <result property="ageMonths" column="age_months"/>
+        <result property="gender" column="gender"/>
+        <result property="coat" column="coat"/>
+        <result property="weightKg" column="weight_kg"/>
+        <result property="avatar" column="avatar"/>
+        <result property="notes" column="notes"/>
+        <result property="createdAt" column="created_at"/>
+    </resultMap>
+    <select id="listByOwner" resultMap="PetResult">
+        SELECT * FROM pet WHERE owner_id = #{ownerId} ORDER BY id ASC
+    </select>
+    <select id="findById" resultMap="PetResult">
+        SELECT * FROM pet WHERE id = #{id}
+    </select>
+    <insert id="insert" parameterType="Pet" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO pet(owner_id, name, breed, pet_type, age_months, gender, coat, weight_kg, avatar, notes)
+        VALUES(#{ownerId}, #{name}, #{breed}, #{petType}, #{ageMonths}, #{gender}, #{coat}, #{weightKg}, #{avatar}, #{notes})
+    </insert>
+</mapper>

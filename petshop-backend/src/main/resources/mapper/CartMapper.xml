@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.petshop.mapper.CartMapper">
+    <resultMap id="ProductInline" type="Product">
+        <id property="id" column="p_id"/>
+        <result property="categoryId" column="p_category_id"/>
+        <result property="name" column="p_name"/>
+        <result property="subtitle" column="p_subtitle"/>
+        <result property="price" column="p_price"/>
+        <result property="originalPrice" column="p_original_price"/>
+        <result property="image" column="p_image"/>
+        <result property="petType" column="p_pet_type"/>
+        <result property="tags" column="p_tags"/>
+        <result property="stock" column="p_stock"/>
+        <result property="sales" column="p_sales"/>
+        <result property="sort" column="p_sort"/>
+        <result property="status" column="p_status"/>
+    </resultMap>
+    <resultMap id="CartResult" type="CartItem">
+        <id property="id" column="id"/>
+        <result property="userId" column="user_id"/>
+        <result property="productId" column="product_id"/>
+        <result property="quantity" column="quantity"/>
+        <result property="selected" column="selected"/>
+        <result property="createdAt" column="created_at"/>
+        <association property="product" resultMap="ProductInline"/>
+    </resultMap>
+    <select id="listByUser" resultMap="CartResult">
+        SELECT c.*,
+               p.id AS p_id, p.category_id AS p_category_id, p.name AS p_name, p.subtitle AS p_subtitle,
+               p.price AS p_price, p.original_price AS p_original_price, p.image AS p_image,
+               p.pet_type AS p_pet_type, p.tags AS p_tags, p.stock AS p_stock, p.sales AS p_sales,
+               p.sort AS p_sort, p.status AS p_status
+        FROM cart_item c JOIN product p ON c.product_id = p.id
+        WHERE c.user_id = #{userId} ORDER BY c.created_at DESC, c.id DESC
+    </select>
+    <select id="findByUserAndProduct" resultMap="CartResult">
+        SELECT * FROM cart_item WHERE user_id = #{userId} AND product_id = #{productId}
+    </select>
+    <insert id="insert" parameterType="CartItem" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO cart_item(user_id, product_id, quantity, selected) VALUES(#{userId}, #{productId}, #{quantity}, 1)
+    </insert>
+    <update id="update" parameterType="CartItem">
+        UPDATE cart_item
+        <set>
+            <if test="quantity != null">quantity = #{quantity},</if>
+            <if test="selected != null">selected = #{selected},</if>
+        </set>
+        WHERE id = #{id} AND user_id = #{userId}
+    </update>
+    <delete id="deleteById">
+        DELETE FROM cart_item WHERE id = #{id} AND user_id = #{userId}
+    </delete>
+    <delete id="clearByUser">
+        DELETE FROM cart_item WHERE user_id = #{userId}
+    </delete>
+</mapper>

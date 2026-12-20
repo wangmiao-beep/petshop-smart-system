@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.petshop.mapper.CareKnowledgeMapper">
+    <resultMap id="KnowledgeResult" type="CareKnowledge">
+        <id property="id" column="id"/>
+        <result property="question" column="question"/>
+        <result property="keywords" column="keywords"/>
+        <result property="answer" column="answer"/>
+        <result property="relatedType" column="related_type"/>
+        <result property="relatedId" column="related_id"/>
+        <result property="priority" column="priority"/>
+    </resultMap>
+    <select id="listAll" resultMap="KnowledgeResult">
+        SELECT * FROM care_knowledge ORDER BY priority DESC, id ASC
+    </select>
+</mapper>

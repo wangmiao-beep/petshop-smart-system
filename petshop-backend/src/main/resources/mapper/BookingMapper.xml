@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.petshop.mapper.BookingMapper">
+    <resultMap id="BookingResult" type="Booking">
+        <id property="id" column="id"/>
+        <result property="orderNo" column="order_no"/>
+        <result property="userId" column="user_id"/>
+        <result property="serviceId" column="service_id"/>
+        <result property="petId" column="pet_id"/>
+        <result property="appointmentTime" column="appointment_time"/>
+        <result property="receiver" column="receiver"/>
+        <result property="phone" column="phone"/>
+        <result property="status" column="status"/>
+        <result property="createdAt" column="created_at"/>
+        <result property="serviceName" column="service_name"/>
+        <result property="serviceImage" column="service_image"/>
+    </resultMap>
+    <insert id="insert" parameterType="Booking" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO booking(order_no, user_id, service_id, pet_id, appointment_time, receiver, phone, status)
+        VALUES(#{orderNo}, #{userId}, #{serviceId}, #{petId}, #{appointmentTime}, #{receiver}, #{phone}, #{status})
+    </insert>
+    <select id="listByUser" resultMap="BookingResult">
+        SELECT b.*, s.name AS service_name, s.image AS service_image
+        FROM booking b LEFT JOIN service_item s ON b.service_id = s.id
+        WHERE b.user_id = #{userId} ORDER BY b.id DESC
+    </select>
+</mapper>

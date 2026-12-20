@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.petshop.mapper.ServiceMapper">
+    <resultMap id="ServiceResult" type="ServiceItem">
+        <id property="id" column="id"/>
+        <result property="categoryId" column="category_id"/>
+        <result property="name" column="name"/>
+        <result property="subtitle" column="subtitle"/>
+        <result property="price" column="price"/>
+        <result property="originalPrice" column="original_price"/>
+        <result property="durationMin" column="duration_min"/>
+        <result property="image" column="image"/>
+        <result property="petType" column="pet_type"/>
+        <result property="tags" column="tags"/>
+        <result property="sort" column="sort"/>
+        <result property="status" column="status"/>
+    </resultMap>
+    <sql id="whereClause">
+        WHERE status = 1
+        <if test="categoryId != null and categoryId != ''"> AND category_id = #{categoryId}</if>
+        <if test="petType != null and petType != '' and petType != 'ALL'">
+            AND (pet_type = #{petType} OR pet_type = 'ALL')
+        </if>
+        <if test="keyword != null and keyword != ''">
+            AND (name LIKE CONCAT('%', #{keyword}, '%') OR tags LIKE CONCAT('%', #{keyword}, '%'))
+        </if>
+    </sql>
+    <select id="list" parameterType="map" resultMap="ServiceResult">
+        SELECT * FROM service_item <include refid="whereClause"/> ORDER BY sort ASC, id ASC
+    </select>
+    <select id="findById" resultMap="ServiceResult">
+        SELECT * FROM service_item WHERE id = #{id}
+    </select>
+    <select id="findByIds" resultMap="ServiceResult">
+        SELECT * FROM service_item WHERE status = 1 AND id IN
+        <foreach collection="ids" item="id" open="(" separator="," close=")">#{id}</foreach>
+    </select>
+</mapper>
