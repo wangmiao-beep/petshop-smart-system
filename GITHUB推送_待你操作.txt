@@ -1,80 +1,52 @@
 ============================================================
-GitHub 推送 —— 需要你在网页上完成的 3 步（约 2 分钟）
+GitHub 推送 —— 已完成
 ============================================================
 
-本地我已经全部做好：
-  ✓ 6 次分阶段 commit（署名：王淼 <wangmiao200597_2024@qq.com>）
-  ✓ 178 个文件，已排除 node_modules/target/.tools 等编译产物
-  ✓ 代码说明文档已插入 14 张真实截图 + 图注
-  ✓ SSH 密钥已生成（免密码推送）
-  ✓ remote 已配置（还差你的用户名）
+完成时间：2026-12-20 17:58
+仓库地址：https://github.com/wangmiao-beep/petshop-smart-system
+远程仓库：git@github.com:wangmiao-beep/petshop-smart-system.git
+分支：main
+远程 HEAD：744cdc80673780c77a861af9aa580f4ebc78a009
 
 ------------------------------------------------------------
-【第 1 步】把公钥添加到 GitHub（授权这台电脑推送）
+已完成内容
 ------------------------------------------------------------
-1. 打开并登录 https://github.com
-2. 右上角点你的头像 → Settings（设置）
-3. 左侧菜单点 SSH and GPG keys
-4. 点绿色按钮 New SSH key
-5. Title 随便填，例如：My Laptop
-6. Key type 选 Authentication Key（默认）
-7. 在 Key 框里粘贴下面这一整行（复制时不要换行、不要漏字符）：
-
-ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIC0MiFC0Voo0CcZWiKqiiUZW1sqvTpiBndn0I9YEkT9 wangmiao200597_2024@qq.com
-
-8. 点 Add SSH key，如果提示输入 GitHub 密码/验证码，正常输入确认即可
-   （这一步的验证码是网页登录验证，和命令行推送无关）
+  ✓ GitHub 仓库已创建（公开）
+  ✓ SSH 公钥已添加到账号 wangmiao-beep，指纹：
+    SHA256:N3Xvxse4Pw4W2b+FjMkpFvOYrpqSYuqQAHxjekRNKyo
+  ✓ 本地 remote、Git 署名、专用 SSH 密钥均已配置
+    署名：王淼 <wangmiao200597_2024@qq.com>
+  ✓ 已拉取并合并 GitHub 自动生成的 README 提交
+    （采用 ours 策略，保留本地完整代码与带截图文档）
+  ✓ 已成功推送到 GitHub
+  ✓ 共 180 个受版本控制文件
+  ✓ 已排除 target / node_modules / .tools 等编译产物和私钥
 
 ------------------------------------------------------------
-【第 2 步】在 GitHub 新建一个空仓库
+提交历史（远程 main）
 ------------------------------------------------------------
-1. 打开 https://github.com/new
-2. Repository name 填：petshop-smart-system
-3. Description 可选填：宠物生活馆智能系统（智能系统开发期末大作业）
-4. 选 Public（公开，作业要求）
-5. 【重要】下面三个复选框都不要勾：
-   - Add a README file          → 不勾
-   - Add .gitignore             → 不勾
-   - Choose a license           → 不勾
-   （保持空仓库，否则推送会因文件冲突失败）
-6. 点 Create repository
+  744cdc8 chore: 合并 GitHub 初始 README 提交
+  8da8ed4 docs: 添加GitHub推送操作指南与SSH公钥
+  880fce5 docs: 插入14张真实运行截图并按业务模块配图注
+  274d2ec docs: 添加GitHub提交操作指南
+  3ca4c14 docs: 添加代码说明文档与功能截图占位
+  51ba603 feat: 微信原生小程序14个页面与业务闭环
+  5599da4 feat: Spring Boot+MyBatis后端分层与数据库脚本
+  af7f53e chore: 初始化项目结构与.gitignore
+  b146472 Initial commit（GitHub 网页创建仓库时生成）
 
 ------------------------------------------------------------
-【第 3 步】把你的 GitHub 用户名告诉我
+一个需要你知道的小情况
 ------------------------------------------------------------
-在对话里直接回复我你的 GitHub 用户名（例如 WangMiao2005 这种，
-就是你 github.com/用户名 里的那一段）。
+本地磁盘上的
+  D:\WorkBuddyProjects\petshop-final\宠物生活馆智能系统_代码说明文档_轨道B.docx
+当前被 WPS / Word 占用，所以内容还是旧版，git status 会显示它 modified。
+但 GitHub 上和 Git 仓库里保存的是「已插入 14 张截图 + 图注」的新版。
 
-我拿到用户名后会把 remote 地址里的 __GITHUB_USERNAME__ 替换掉，
-测试 SSH 连接，然后执行推送：
+处理办法：关闭 WPS 后，在项目目录执行以下命令即可同步：
 
-  git push -u origin main
+  git checkout -- "宠物生活馆智能系统_代码说明文档_轨道B.docx"
 
-推送完成后，仓库地址就是：https://github.com/你的用户名/petshop-smart-system
+或者直接打开 GitHub 上的文档下载最新版。
 
 ============================================================
-可选：如果你想自己执行推送（不告诉我用户名也行）
-============================================================
-把上面 remote 地址里的 __GITHUB_USERNAME__ 改成你自己的用户名，
-然后在项目目录 D:\WorkBuddyProjects\petshop-final 执行：
-
-  git remote set-url origin git@github.com:你的用户名/petshop-smart-system.git
-  ssh -T git@github.com              （出现 Hi 用户名! 表示成功）
-  git push -u origin main
-
-============================================================
-常见问题
-============================================================
-Q：为什么不能用名字+邮箱直接推送？
-A：名字和邮箱只是 commit 的署名信息，任何人都能写。GitHub 推送必须
-   验证你是账号主人，只认 SSH 密钥或访问令牌（PAT），验证码仅用于网页登录。
-
-Q：报 "Permission denied (publickey)"？
-A：说明第 1 步的公钥没添加成功，或粘贴时多了空格/换行。回 GitHub 检查
-   SSH keys 列表里是否出现你刚加的那把钥匙。
-
-Q：报 "repository not found" 或 "could not read Username"？
-A：说明第 2 步仓库没建好，或 remote 里的用户名写错了。
-
-Q：作业要求"分阶段 commit"，做完了吗？
-A：做完了，6 次提交：初始化 → 后端 → 前端 → 报告 → 指南 → 截图。
